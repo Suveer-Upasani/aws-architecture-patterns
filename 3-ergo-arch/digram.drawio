@@ -1,0 +1,162 @@
+<mxfile host="app.diagrams.net" agent="AWS-SA-Clean">
+  <diagram id="devops-chatbot-clean" name="AI DevOps Incident Chatbot">
+    <mxGraphModel dx="1580" dy="1038" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" background="#1A1A1A" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontColor=#F8FAFC;" value="&lt;b&gt;AI-Powered DevOps Incident Investigation Chatbot — Multi-Region Architecture&lt;/b&gt;" vertex="1">
+          <mxGeometry height="35" width="920" x="360" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="dev-user" parent="1" style="sketch=0;outlineConnect=0;fontColor=#F8FAFC;gradientColor=none;fillColor=#F8FAFC;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.user;" value="&lt;b&gt;Developer&lt;/b&gt;" vertex="1">
+          <mxGeometry height="54" width="54" x="70" y="185" as="geometry" />
+        </mxCell>
+        <mxCell id="dev-bubble" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#262626;strokeColor=#64748B;strokeWidth=1.5;fontColor=#E2E8F0;fontSize=11;align=left;spacing=8;" value="&lt;i&gt;&amp;quot;Investigate why the payment API is returning HTTP 500 errors.&amp;quot;&lt;/i&gt;" vertex="1">
+          <mxGeometry height="62" width="210" x="25" y="95" as="geometry" />
+        </mxCell>
+        <mxCell id="r53" parent="1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#F8FAFC;gradientColor=#945DF2;gradientDirection=north;fillColor=#5A30B5;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.route_53;" value="&lt;b&gt;Amazon Route 53&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#94A3B8;&quot;&gt;(Latency Routing + Health Checks)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="60" x="215" y="182" as="geometry" />
+        </mxCell>
+        <mxCell id="resp-card" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#143326;strokeColor=#22C55E;strokeWidth=1.5;fontColor=#DCFCE7;fontSize=11;align=left;verticalAlign=top;spacing=10;" value="&lt;b&gt;Chatbot Response&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;b&gt;Root Cause:&lt;/b&gt; Invalid config in recent payment deploy.&lt;br&gt;&lt;b&gt;Evidence:&lt;/b&gt; CloudWatch 500 spike, GitHub config diff, CodeBuild test failure.&lt;br&gt;&lt;b&gt;Fix (Approval Required):&lt;/b&gt; Revert config / fix env var." vertex="1">
+          <mxGeometry height="175" width="255" x="25" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="aws-cloud" parent="1" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=13;fontStyle=1;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_aws_cloud_alt;strokeColor=#CBD5E1;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#F8FAFC;dashed=0;" value="AWS Cloud" vertex="1">
+          <mxGeometry height="585" width="1220" x="340" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="reg1" parent="aws-cloud" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=1;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_region;strokeColor=#38BDF8;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#38BDF8;dashed=1;" value="Region 1: ap-south-1 (Mumbai)" vertex="1">
+          <mxGeometry height="515" width="545" x="25" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="vpc1" parent="reg1" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=11;fontStyle=1;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_vpc;strokeColor=#60A5FA;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#93C5FD;dashed=0;" value="VPC" vertex="1">
+          <mxGeometry height="465" width="515" x="15" y="35" as="geometry" />
+        </mxCell>
+        <mxCell id="r1-aza" parent="vpc1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#38BDF8;dashed=1;verticalAlign=top;align=right;fontSize=10;fontColor=#38BDF8;spacingRight=8;spacingTop=4;" value="Availability Zone A" vertex="1">
+          <mxGeometry height="125" width="485" x="15" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="r1-azb" parent="vpc1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#38BDF8;dashed=1;verticalAlign=top;align=right;fontSize=10;fontColor=#38BDF8;spacingRight=8;spacingTop=4;" value="Availability Zone B" vertex="1">
+          <mxGeometry height="50" width="485" x="15" y="168" as="geometry" />
+        </mxCell>
+        <mxCell id="r1-apigw" parent="vpc1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#F8FAFC;gradientColor=#FF4F8B;gradientDirection=north;fillColor=#BC1356;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.api_gateway;" value="&lt;b&gt;API Gateway&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#94A3B8;&quot;&gt;(Regional Endpoint)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="58" width="58" x="95" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="r1-lambda" parent="vpc1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#F8FAFC;gradientColor=#F78E04;gradientDirection=north;fillColor=#D05C17;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda_function;" value="&lt;b&gt;AWS Lambda&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#94A3B8;&quot;&gt;(Starts Investigation)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="58" width="58" x="325" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="r1-ac" parent="vpc1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#221B33;strokeColor=#A855F7;strokeWidth=1.5;verticalAlign=top;align=left;fontSize=11;fontColor=#D8B4FE;spacingLeft=10;spacingTop=6;" value="&lt;b&gt;Amazon Bedrock AgentCore&lt;/b&gt;" vertex="1">
+          <mxGeometry height="220" width="485" x="15" y="232" as="geometry" />
+        </mxCell>
+        <mxCell id="r1-harness" parent="r1-ac" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#3B2860;strokeColor=#C084FC;strokeWidth=1.5;fontSize=11;fontColor=#F8FAFC;" value="&lt;b&gt;AgentCore Harness&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#CBD5E1;&quot;&gt;(Agent Orchestration)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="56" width="195" x="25" y="38" as="geometry" />
+        </mxCell>
+        <mxCell id="r1-ergo" parent="r1-ac" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#F8FAFC;gradientColor=#4AB29A;gradientDirection=north;fillColor=#116D5B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.bedrock;" value="&lt;b&gt;Bedrock Ergo 1.0&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#94A3B8;&quot;&gt;(Foundation Model)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="58" width="58" x="335" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="r1-gw" parent="r1-ac" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#3B2860;strokeColor=#C084FC;strokeWidth=1.5;fontSize=11;fontColor=#F8FAFC;" value="&lt;b&gt;AgentCore Gateway&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#CBD5E1;&quot;&gt;(Controlled Tool Access Boundary)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="52" width="435" x="25" y="142" as="geometry" />
+        </mxCell>
+        <mxCell id="reg2" parent="aws-cloud" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=1;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_region;strokeColor=#38BDF8;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#38BDF8;dashed=1;" value="Region 2: us-east-1 (N. Virginia)" vertex="1">
+          <mxGeometry height="515" width="545" x="650" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="vpc2" parent="reg2" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=11;fontStyle=1;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_vpc;strokeColor=#60A5FA;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#93C5FD;dashed=0;" value="VPC" vertex="1">
+          <mxGeometry height="465" width="515" x="15" y="35" as="geometry" />
+        </mxCell>
+        <mxCell id="r2-aza" parent="vpc2" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#38BDF8;dashed=1;verticalAlign=top;align=right;fontSize=10;fontColor=#38BDF8;spacingRight=8;spacingTop=4;" value="Availability Zone A" vertex="1">
+          <mxGeometry height="125" width="485" x="15" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="r2-azb" parent="vpc2" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#38BDF8;dashed=1;verticalAlign=top;align=right;fontSize=10;fontColor=#38BDF8;spacingRight=8;spacingTop=4;" value="Availability Zone B" vertex="1">
+          <mxGeometry height="50" width="485" x="15" y="168" as="geometry" />
+        </mxCell>
+        <mxCell id="r2-apigw" parent="vpc2" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#F8FAFC;gradientColor=#FF4F8B;gradientDirection=north;fillColor=#BC1356;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.api_gateway;" value="&lt;b&gt;API Gateway&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#94A3B8;&quot;&gt;(Regional Endpoint)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="58" width="58" x="95" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="r2-lambda" parent="vpc2" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#F8FAFC;gradientColor=#F78E04;gradientDirection=north;fillColor=#D05C17;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda_function;" value="&lt;b&gt;AWS Lambda&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#94A3B8;&quot;&gt;(Starts Investigation)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="58" width="58" x="325" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="r2-ac" parent="vpc2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#221B33;strokeColor=#A855F7;strokeWidth=1.5;verticalAlign=top;align=left;fontSize=11;fontColor=#D8B4FE;spacingLeft=10;spacingTop=6;" value="&lt;b&gt;Amazon Bedrock AgentCore&lt;/b&gt;" vertex="1">
+          <mxGeometry height="220" width="485" x="15" y="232" as="geometry" />
+        </mxCell>
+        <mxCell id="r2-harness" parent="r2-ac" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#3B2860;strokeColor=#C084FC;strokeWidth=1.5;fontSize=11;fontColor=#F8FAFC;" value="&lt;b&gt;AgentCore Harness&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#CBD5E1;&quot;&gt;(Agent Orchestration)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="56" width="195" x="25" y="38" as="geometry" />
+        </mxCell>
+        <mxCell id="r2-ergo" parent="r2-ac" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#F8FAFC;gradientColor=#4AB29A;gradientDirection=north;fillColor=#116D5B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.bedrock;" value="&lt;b&gt;Bedrock Ergo 1.0&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#94A3B8;&quot;&gt;(Foundation Model)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="58" width="58" x="335" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="r2-gw" parent="r2-ac" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#3B2860;strokeColor=#C084FC;strokeWidth=1.5;fontSize=11;fontColor=#F8FAFC;" value="&lt;b&gt;AgentCore Gateway&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#CBD5E1;&quot;&gt;(Controlled Tool Access Boundary)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="52" width="435" x="25" y="142" as="geometry" />
+        </mxCell>
+        <mxCell id="tools-box" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#11291E;strokeColor=#22C55E;strokeWidth=1.5;verticalAlign=top;align=left;fontSize=12;fontColor=#4ADE80;spacingLeft=12;spacingTop=6;" value="&lt;b&gt;AWS Tools &amp;amp; Services&lt;/b&gt;" vertex="1">
+          <mxGeometry height="175" width="1220" x="340" y="685" as="geometry" />
+        </mxCell>
+        <mxCell id="tool-cw" parent="tools-box" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#F8FAFC;gradientColor=#FF4F8B;gradientDirection=north;fillColor=#BC1356;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudwatch;" value="&lt;b&gt;Amazon CloudWatch&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#94A3B8;&quot;&gt;(Logs, Metrics &amp;amp; Alarms)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="58" width="58" x="120" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="tool-gh" parent="tools-box" style="shape=image;html=1;verticalAlign=top;verticalLabelPosition=bottom;labelBackgroundColor=none;imageAspect=0;aspect=fixed;image=https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg;fontColor=#F8FAFC;fontSize=11;" value="&lt;b&gt;GitHub&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#94A3B8;&quot;&gt;(Commits &amp;amp; Code Diffs)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="58" width="58" x="415" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="tool-cb" parent="tools-box" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#F8FAFC;gradientColor=#4D72F3;gradientDirection=north;fillColor=#3334B9;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.codebuild;" value="&lt;b&gt;AWS CodeBuild&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#94A3B8;&quot;&gt;(Diagnostic &amp;amp; Fix Tests)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="58" width="58" x="715" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="tool-s3" parent="tools-box" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#F8FAFC;gradientColor=#60A337;gradientDirection=north;fillColor=#277116;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.s3;" value="&lt;b&gt;Amazon S3&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#94A3B8;&quot;&gt;(Investigation Reports)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="58" width="58" x="1015" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="dev-user" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#F8FAFC;strokeWidth=1.8;fontSize=10;fontColor=#F8FAFC;labelBackgroundColor=#1A1A1A;" target="r53" value="1. Query">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2a" edge="1" parent="1" source="r53" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#38BDF8;strokeWidth=1.8;fontSize=10;fontColor=#38BDF8;labelBackgroundColor=#1A1A1A;" target="r1-apigw" value="2. Active">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2b" edge="1" parent="1" source="r53" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#38BDF8;strokeWidth=1.8;dashed=1;fontSize=10;fontColor=#38BDF8;labelBackgroundColor=#1A1A1A;exitX=0.5;exitY=0;entryX=0.5;entryY=0;" target="r2-apigw" value="2. Active">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="245" y="92" />
+              <mxPoint x="1129" y="92" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3-1" edge="1" parent="1" source="r1-apigw" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#F8FAFC;strokeWidth=1.8;fontSize=10;fontColor=#F8FAFC;labelBackgroundColor=#1A1A1A;" target="r1-lambda" value="3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4-1" edge="1" parent="1" source="r1-lambda" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#FB923C;strokeWidth=1.8;fontSize=10;fontColor=#FB923C;labelBackgroundColor=#1A1A1A;" target="r1-harness" value="4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5-1" edge="1" parent="1" source="r1-harness" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#C084FC;strokeWidth=1.8;startArrow=classic;endArrow=classic;fontSize=10;fontColor=#D8B4FE;labelBackgroundColor=#221B33;" target="r1-ergo" value="5. Reason">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6-1" edge="1" parent="1" source="r1-harness" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#C084FC;strokeWidth=1.8;startArrow=classic;endArrow=classic;fontSize=10;fontColor=#D8B4FE;labelBackgroundColor=#221B33;" target="r1-gw" value="6. Tools">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3-2" edge="1" parent="1" source="r2-apigw" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#F8FAFC;strokeWidth=1.8;fontSize=10;fontColor=#F8FAFC;labelBackgroundColor=#1A1A1A;" target="r2-lambda" value="3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4-2" edge="1" parent="1" source="r2-lambda" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#FB923C;strokeWidth=1.8;fontSize=10;fontColor=#FB923C;labelBackgroundColor=#1A1A1A;" target="r2-harness" value="4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5-2" edge="1" parent="1" source="r2-harness" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#C084FC;strokeWidth=1.8;startArrow=classic;endArrow=classic;fontSize=10;fontColor=#D8B4FE;labelBackgroundColor=#221B33;" target="r2-ergo" value="5. Reason">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6-2" edge="1" parent="1" source="r2-harness" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#C084FC;strokeWidth=1.8;startArrow=classic;endArrow=classic;fontSize=10;fontColor=#D8B4FE;labelBackgroundColor=#221B33;" target="r2-gw" value="6. Tools">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-cross" edge="1" parent="1" source="r1-ac" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#A855F7;strokeWidth=1.5;dashed=1;startArrow=classic;endArrow=classic;fontSize=9;fontColor=#D8B4FE;labelBackgroundColor=#1A1A1A;exitX=1;exitY=0.75;entryX=0;entryY=0.75;" target="r2-ac" value="Cross-Region shared state (explicitly configured)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eg-cw" edge="1" parent="1" source="r1-gw" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#4ADE80;strokeWidth=1.6;startArrow=classic;endArrow=classic;" target="tool-cw">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eg-gh" edge="1" parent="1" source="r1-gw" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#4ADE80;strokeWidth=1.6;startArrow=classic;endArrow=classic;" target="tool-gh">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eg-cb" edge="1" parent="1" source="r2-gw" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#4ADE80;strokeWidth=1.6;startArrow=classic;endArrow=classic;" target="tool-cb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eg-s3" edge="1" parent="1" source="r2-gw" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#4ADE80;strokeWidth=1.6;endArrow=classic;" target="tool-s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="r1-harness" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#22C55E;strokeWidth=1.8;fontSize=10;fontColor=#4ADE80;labelBackgroundColor=#1A1A1A;exitX=0;exitY=0.5;entryX=1;entryY=0.35;" target="resp-card" value="7. Results">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="resp-card" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#22C55E;strokeWidth=1.8;fontSize=10;fontColor=#4ADE80;labelBackgroundColor=#1A1A1A;" target="dev-user" value="8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

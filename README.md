@@ -8,11 +8,12 @@ This repository documents production-grade AWS cloud architectures with editable
 | :--- | :--- | :--- |
 | [01-event-driven-image-processing](./01-event-driven-image-processing/) | S3, SQS (Main + DLQ), Lambda, DynamoDB, CloudWatch, SNS | Burst absorption, decoupling, idempotent processing, poison-pill isolation |
 | [02-three-tier-aws-vpc](./02-three-tier-aws-vpc/) | Route 53, CloudFront, AWS WAF, VPC, ALB, EC2, Amazon RDS | Network segmentation, chained Security Groups, Multi-AZ synchronous failover |
+| [3-ergo-arch](./3-ergo-arch/) | Route 53, API Gateway, Lambda, Amazon Bedrock AgentCore, CloudWatch, CodeBuild, S3 | Active-active multi-region routing, controlled tool access boundary, human-approved remediation |
 
 ## How to Use
 
-- **View Diagrams**: Each pattern directory contains a rendered `diagram.png` embedded directly at the top of its `README.md` for quick review on GitHub.
-- **Edit Source Files**: Open any `diagram.drawio` file in [diagrams.net](https://app.diagrams.net/) or the draw.io desktop client to inspect layers, modify components, or adapt the topology to your own workloads.
+- **View Diagrams**: Each pattern directory contains a rendered `.png` diagram embedded directly at the top of its `README.md` for quick review on GitHub.
+- **Edit Source Files**: Open any `.drawio` file in [diagrams.net](https://app.diagrams.net/) or the draw.io desktop client to inspect layers, modify components, or adapt the topology to your own workloads.
 
 ---
 
