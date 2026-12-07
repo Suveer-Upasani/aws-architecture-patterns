@@ -9,6 +9,7 @@ This repository documents production-grade AWS cloud architectures with editable
 | [01-event-driven-image-processing](./01-event-driven-image-processing/) | S3, SQS (Main + DLQ), Lambda, DynamoDB, CloudWatch, SNS | Burst absorption, decoupling, idempotent processing, poison-pill isolation |
 | [02-three-tier-aws-vpc](./02-three-tier-aws-vpc/) | Route 53, CloudFront, AWS WAF, VPC, ALB, EC2, Amazon RDS | Network segmentation, chained Security Groups, Multi-AZ synchronous failover |
 | [3-ergo-arch](./3-ergo-arch/) | Route 53, API Gateway, Lambda, Amazon Bedrock AgentCore, CloudWatch, CodeBuild, S3 | Active-active multi-region routing, controlled tool access boundary, human-approved remediation |
+| [4-event-driven-fanout-dlq](./4-event-driven-fanout-dlq/) | API Gateway, SNS, SQS (Main + DLQ), Lambda, DynamoDB, Amazon SES | Sync `202` ingestion, SNS-to-SQS fan-out, poison-pill DLQ isolation, idempotent writes |
 
 ## How to Use
 
