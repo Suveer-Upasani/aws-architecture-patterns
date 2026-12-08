@@ -1,6 +1,6 @@
 # AI-Powered DevOps Incident Investigation Chatbot — Multi-Region Architecture
 
-![AI-Powered DevOps Incident Investigation Chatbot — Multi-Region Architecture](./digram.drawio.png)
+![AI-Powered DevOps Incident Investigation Chatbot — Multi-Region Architecture](./digram.png)
 
 ## Problem Statement
 
