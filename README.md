@@ -11,6 +11,7 @@ This repository documents production-grade AWS cloud architectures with editable
 | [03-ergo-arch](./03-ergo-arch/) | Route 53, API Gateway, Lambda, Amazon Bedrock AgentCore, CloudWatch, CodeBuild, S3 | Active-active multi-region routing, controlled tool access boundary, human-approved remediation |
 | [04-event-driven-fanout-dlq](./04-event-driven-fanout-dlq/) | API Gateway, SNS, SQS (Main + DLQ), Lambda, DynamoDB, Amazon SES | Sync `202` ingestion, SNS-to-SQS fan-out, poison-pill DLQ isolation, idempotent writes |
 | [05-cloudfront-s3-oac](./05-cloudfront-s3-oac/) | Route 53, AWS WAF, CloudFront (OAC), S3, API Gateway, Lambda | Anycast edge caching, WAF L7 filtering, SigV4 OAC private S3 origin, `/api/*` routing |
+| [06-aws-cicd-blue-green](./06-aws-cicd-blue-green/) | CodePipeline, CodeBuild, Snyk, ECR, CodeDeploy, ECS Fargate, ALB, CloudWatch | Shift-left CVE gate, immutable SHA tags, Blue/Green cutover, 5xx auto-rollback |
 
 ## How to Use
 
