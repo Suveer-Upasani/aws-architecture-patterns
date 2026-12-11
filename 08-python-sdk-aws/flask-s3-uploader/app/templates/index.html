@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flask S3 File Uploader</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 16px; color: #0f172a; background: #ffffff; }
+    .card { border: 1px solid #cbd5e1; border-radius: 8px; padding: 20px; margin-bottom: 24px; }
+    .msg { padding: 10px 14px; border-radius: 6px; margin-bottom: 16px; background: #f1f5f9; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid #e2e8f0; font-size: 14px; }
+    button { background: #0f172a; color: #ffffff; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h2>Stateless Flask S3 Uploader</h2>
+  <p>Target Bucket: <strong>{{ bucket }}</strong></p>
+
+  {% with messages = get_flashed_messages() %}
+    {% for msg in messages %}
+      <div class="msg">{{ msg }}</div>
+    {% endfor %}
+  {% endwith %}
+
+  <div class="card">
+    <form method="post" enctype="multipart/form-data">
+      <input type="file" name="file" required>
+      <button type="submit">Upload to S3</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h3>Stored Objects (Paginated via boto3)</h3>
+    <table>
+      <thead>
+        <tr><th>Object Key</th><th>Size (KB)</th><th>Last Modified</th><th>Action</th></tr>
+      </thead>
+      <tbody>
+        {% for f in files %}
+        <tr>
+          <td>{{ f.key }}</td>
+          <td>{{ f.size_kb }}</td>
+          <td>{{ f.last_modified }}</td>
+          <td><a href="{{ url_for('download', object_key=f.key) }}">Download</a></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4">No files uploaded yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>
