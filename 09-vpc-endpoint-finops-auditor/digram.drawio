@@ -1,0 +1,95 @@
+<mxfile host="app.diagrams.net" agent="AWS-SA-PostReady">
+  <diagram id="vpc-endpoint-finops-auditor" name="VPC Endpoint FinOps Auditor">
+    <mxGraphModel dx="1252" dy="822" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="720" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=21;fontColor=#0F172A;" value="&lt;b&gt;VPC Gateway &amp;amp; Interface Endpoints FinOps Auditor (Zero NAT Egress)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="36" width="1080" x="100" y="18" as="geometry" />
+        </mxCell>
+        <mxCell id="aws-cloud" parent="1" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=14;fontStyle=1;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_aws_cloud_alt;strokeColor=#334155;strokeWidth=2;fillColor=#F8FAFC;verticalAlign=top;align=left;spacingLeft=32;fontColor=#0F172A;dashed=0;" value="AWS Cloud" vertex="1">
+          <mxGeometry height="625" width="1220" x="30" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="region" parent="aws-cloud" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=13;fontStyle=1;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_region;strokeColor=#0284C7;strokeWidth=1.5;fillColor=#FFFFFF;verticalAlign=top;align=left;spacingLeft=32;fontColor=#0369A1;dashed=1;" value="AWS Region (ap-south-1)" vertex="1">
+          <mxGeometry height="492" width="820" x="20" y="38" as="geometry" />
+        </mxCell>
+        <mxCell id="vpc" parent="region" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=1;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_vpc;strokeColor=#16A34A;strokeWidth=1.5;fillColor=#F8FAFC;verticalAlign=top;align=left;spacingLeft=32;fontColor=#15803D;dashed=0;" value="Amazon VPC (Private Workload + Endpoint Routing)" vertex="1">
+          <mxGeometry height="432" width="545" x="20" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="priv-subnet" parent="vpc" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;fontStyle=1;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;strokeColor=#0284C7;strokeWidth=1.5;fillColor=#EFF6FF;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontColor=#1E3A8A;dashed=1;" value="Private Subnet (No Public IP)" vertex="1">
+          <mxGeometry height="240" width="165" x="20" y="95" as="geometry" />
+        </mxCell>
+        <mxCell id="workload" parent="priv-subnet" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#0F172A;gradientColor=#F78E04;gradientDirection=north;fillColor=#D05C17;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ecs;" value="&lt;b&gt;Private Workload&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#475569;&quot;&gt;(ECS / Lambda / EC2)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="72" width="72" x="46" y="75" as="geometry" />
+        </mxCell>
+        <mxCell id="gw-ep" parent="vpc" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#0F172A;gradientColor=#60A337;gradientDirection=north;fillColor=#277116;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.endpoint;" value="&lt;b&gt;Gateway Endpoints&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#15803D;&quot;&gt;($0/hr &amp;amp; $0/GB)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="68" width="68" x="340" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="if-ep" parent="vpc" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#0F172A;gradientColor=#945DF2;gradientDirection=north;fillColor=#5A30B5;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.endpoint;" value="&lt;b&gt;Interface Endpoints&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#5B21B6;&quot;&gt;(PrivateLink ENIs)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="68" width="68" x="340" y="175" as="geometry" />
+        </mxCell>
+        <mxCell id="nat-gw" parent="vpc" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#0F172A;gradientColor=#F78E04;gradientDirection=north;fillColor=#D05C17;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.nat_gateway;" value="&lt;b&gt;NAT Gateway&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#B45309;&quot;&gt;($0.045/GB + Hourly)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="68" width="68" x="340" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="e-gw" edge="1" parent="vpc" source="priv-subnet" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#16A34A;strokeWidth=2.2;fontSize=11;fontColor=#15803D;labelBackgroundColor=#F8FAFC;exitX=1;exitY=0.25;entryX=0;entryY=0.5;" target="gw-ep" value="&lt;b&gt;1. S3 / DDB&lt;/b&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="255" y="155" />
+              <mxPoint x="255" y="76" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-if" edge="1" parent="vpc" source="priv-subnet" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#6D28D9;strokeWidth=2.2;fontSize=11;fontColor=#5B21B6;labelBackgroundColor=#F8FAFC;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="if-ep" value="&lt;b&gt;2. PrivateLink&lt;/b&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-nat" edge="1" parent="vpc" source="priv-subnet" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#EA580C;strokeWidth=2;dashed=1;fontSize=11;fontColor=#C2410C;labelBackgroundColor=#F8FAFC;exitX=1;exitY=0.75;entryX=0;entryY=0.5;" target="nat-gw" value="&lt;b&gt;3. Public Only&lt;/b&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="255" y="275" />
+              <mxPoint x="255" y="344" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s3-ddb" parent="region" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0FDF4;strokeColor=#16A34A;strokeWidth=1.5;fontColor=#14532D;fontSize=12;align=left;spacingLeft=10;spacingRight=8;" value="&lt;b&gt;Amazon S3 &amp;amp; DynamoDB&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;&quot;&gt;• Prefix list route table bypass&lt;br&gt;• Zero NAT egress charges&lt;/font&gt;" vertex="1">
+          <mxGeometry height="74" width="215" x="590" y="81" as="geometry" />
+        </mxCell>
+        <mxCell id="ecr-cw" parent="region" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=1.5;fontColor=#4C1D95;fontSize=12;align=left;spacingLeft=10;spacingRight=8;" value="&lt;b&gt;ECR, CW Logs &amp;amp; STS&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;&quot;&gt;• Private DNS ENI resolution&lt;br&gt;• ~78% lower per GB processing&lt;/font&gt;" vertex="1">
+          <mxGeometry height="74" width="215" x="590" y="214" as="geometry" />
+        </mxCell>
+        <mxCell id="internet" parent="region" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#EA580C;strokeWidth=1.5;fontColor=#9A3412;fontSize=12;align=left;spacingLeft=10;spacingRight=8;" value="&lt;b&gt;Public Internet APIs&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;&quot;&gt;• External webhooks &amp;amp; mirrors&lt;br&gt;• Scoped egress only&lt;/font&gt;" vertex="1">
+          <mxGeometry height="74" width="215" x="590" y="349" as="geometry" />
+        </mxCell>
+        <mxCell id="e-s3-out" edge="1" parent="region" source="gw-ep" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#16A34A;strokeWidth=2.2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="s3-ddb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-if-out" edge="1" parent="region" source="if-ep" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#6D28D9;strokeWidth=2.2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="ecr-cw">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-nat-out" edge="1" parent="region" source="nat-gw" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#EA580C;strokeWidth=2;dashed=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="internet">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="auditor-box" parent="aws-cloud" style="rounded=0;whiteSpace=wrap;html=1;fontSize=13;fontStyle=1;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;strokeColor=#7C3AED;strokeWidth=1.5;fillColor=#FFFFFF;verticalAlign=top;align=left;spacingLeft=14;spacingTop=6;fontColor=#6D28D9;dashed=1;" value="FinOps Automation &amp; Governance" vertex="1">
+          <mxGeometry height="492" width="335" x="865" y="38" as="geometry" />
+        </mxCell>
+        <mxCell id="boto3-auditor" parent="auditor-box" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#0F172A;gradientColor=#F78E04;gradientDirection=north;fillColor=#D05C17;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=13;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda_function;" value="&lt;b&gt;Python boto3 Auditor&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#475569;&quot;&gt;(Paginators + Adaptive Retries)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="76" width="76" x="128" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="iam-badge" parent="auditor-box" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDF4FF;strokeColor=#C026D3;strokeWidth=1.5;fontColor=#701A75;fontSize=12;align=left;spacingLeft=10;spacingRight=8;" value="&lt;b&gt;Least Privilege IAM Role&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;&quot;&gt;• ec2:DescribeVpcs&lt;br&gt;• ec2:DescribeNatGateways&lt;br&gt;• ec2:DescribeVpcEndpoints&lt;/font&gt;" vertex="1">
+          <mxGeometry height="96" width="275" x="30" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="cli-badge" parent="auditor-box" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.5;fontColor=#1E3A8A;fontSize=12;align=left;spacingLeft=10;spacingRight=8;" value="&lt;b&gt;CLI &amp;amp; JSON Risk Report&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;&quot;&gt;• Flags active NAT GWs missing S3/DDB&lt;br&gt;• Severity classification (HIGH/MED/LOW)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="84" width="275" x="30" y="345" as="geometry" />
+        </mxCell>
+        <mxCell id="e-audit-iam" edge="1" parent="auditor-box" source="boto3-auditor" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#C026D3;strokeWidth=1.8;dashed=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="iam-badge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-audit" edge="1" parent="aws-cloud" source="boto3-auditor" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#2563EB;strokeWidth=2.2;dashed=1;fontSize=11;fontColor=#1D4ED8;labelBackgroundColor=#F8FAFC;exitX=0;exitY=0.5;entryX=1;entryY=0.14;" target="region" value="&lt;b&gt;4. Audit Region&lt;/b&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tradeoff-note" parent="aws-cloud" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#93C5FD;strokeWidth=1.5;fontColor=#1E3A8A;fontSize=12;align=center;spacing=8;" value="&lt;b&gt;Key Trade-Off:&lt;/b&gt; Gateway Endpoints (S3, DynamoDB) cost $0/hr and $0/GB and should always be enabled; Interface Endpoints add ~$7.20/mo per AZ per service, so deploy them where data volume savings outweigh fixed ENI fees." vertex="1">
+          <mxGeometry height="48" width="1180" x="20" y="552" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

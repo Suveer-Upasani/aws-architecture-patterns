@@ -13,6 +13,8 @@ This repository documents production-grade AWS cloud architectures with editable
 | [05-cloudfront-s3-oac](./05-cloudfront-s3-oac/) | Route 53, AWS WAF, CloudFront (OAC), S3, API Gateway, Lambda | Anycast edge caching, WAF L7 filtering, SigV4 OAC private S3 origin, `/api/*` routing |
 | [06-aws-cicd-blue-green](./06-aws-cicd-blue-green/) | CodePipeline, CodeBuild, Snyk, ECR, CodeDeploy, ECS Fargate, ALB, CloudWatch | Shift-left CVE gate, immutable SHA tags, Blue/Green cutover, 5xx auto-rollback |
 | [07-ecs-scaling](./07-ecs-scaling/) | ALB, ECS Fargate (On-Demand + Spot), CloudWatch, AAS, EventBridge Scheduler, Compute Optimizer | Capacity provider (`Base 2 / 1:4`), 63% FinOps savings, 20s target tracking, off-hours scaling |
+| [08-python-sdk-aws](./08-python-sdk-aws/) | Amazon S3, IAM Task Role, ECS Fargate / EC2 Docker, Flask, `boto3` | Stateless `upload_fileobj` (`AES256`), `list_objects_v2` pagination, least-privilege IAM, SigV4 presigned GET redirects |
+| [09-vpc-endpoint-finops-auditor](./09-vpc-endpoint-finops-auditor/) | VPC Gateway Endpoints (S3, DynamoDB), Interface Endpoints (PrivateLink), NAT Gateway, EC2 `boto3` | Eliminating NAT egress costs, paginated `boto3` FinOps auditor, read-only IAM policy |
 
 ## How to Use
 
