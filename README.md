@@ -15,6 +15,7 @@ This repository documents production-grade AWS cloud architectures with editable
 | [07-ecs-scaling](./07-ecs-scaling/) | ALB, ECS Fargate (On-Demand + Spot), CloudWatch, AAS, EventBridge Scheduler, Compute Optimizer | Capacity provider (`Base 2 / 1:4`), 63% FinOps savings, 20s target tracking, off-hours scaling |
 | [08-python-sdk-aws](./08-python-sdk-aws/) | Amazon S3, IAM Task Role, ECS Fargate / EC2 Docker, Flask, `boto3` | Stateless `upload_fileobj` (`AES256`), `list_objects_v2` pagination, least-privilege IAM, SigV4 presigned GET redirects |
 | [09-vpc-endpoint-finops-auditor](./09-vpc-endpoint-finops-auditor/) | VPC Gateway Endpoints (S3, DynamoDB), Interface Endpoints (PrivateLink), NAT Gateway, EC2 `boto3` | Eliminating NAT egress costs, paginated `boto3` FinOps auditor, read-only IAM policy |
+| [10-sagemaker-managed-spot-training](./10-sagemaker-managed-spot-training/) | Amazon SageMaker (Managed Spot), Amazon S3 (Fast File Mode + Checkpoints), CloudWatch | ~70% GPU training savings, S3 checkpoint auto-resumption, `max_wait >= 2x max_run` |
 
 ## How to Use
 

@@ -1,0 +1,85 @@
+<mxfile host="app.diagrams.net" agent="AWS-SA-PostReady">
+  <diagram id="sagemaker-managed-spot-finops" name="SageMaker Managed Spot Training FinOps">
+    <mxGraphModel dx="1205" dy="791" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="720" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=21;fontColor=#0F172A;" value="&lt;b&gt;AWS ML FinOps: Cutting GPU Training Costs up to 70% with SageMaker Managed Spot Training&lt;/b&gt;" vertex="1">
+          <mxGeometry height="36" width="1180" x="50" y="18" as="geometry" />
+        </mxCell>
+        <mxCell id="aws-cloud" parent="1" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=14;fontStyle=1;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_aws_cloud_alt;strokeColor=#334155;strokeWidth=2;fillColor=#F8FAFC;verticalAlign=top;align=left;spacingLeft=32;fontColor=#0F172A;dashed=0;" value="AWS Cloud" vertex="1">
+          <mxGeometry height="625" width="1210" x="35" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="region" parent="aws-cloud" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=13;fontStyle=1;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_region;strokeColor=#0284C7;strokeWidth=1.5;fillColor=#FFFFFF;verticalAlign=top;align=left;spacingLeft=32;fontColor=#0369A1;dashed=1;" value="AWS Region (ap-south-1)" vertex="1">
+          <mxGeometry height="488" width="1170" x="20" y="38" as="geometry" />
+        </mxCell>
+        <mxCell id="s3-storage-box" parent="region" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;fontStyle=1;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;strokeColor=#16A34A;strokeWidth=1.5;fillColor=#F0FDF4;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontColor=#15803D;dashed=1;" value="1. Amazon S3 Data &amp; State Layer" vertex="1">
+          <mxGeometry height="425" width="255" x="22" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="s3-dataset" parent="s3-storage-box" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#0F172A;gradientColor=#60A337;gradientDirection=north;fillColor=#277116;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.s3;" value="&lt;b&gt;Training Dataset (S3)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#475569;&quot;&gt;(Fast File Mode Streaming)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="68" width="68" x="93" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="s3-checkpoints" parent="s3-storage-box" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#0F172A;gradientColor=#60A337;gradientDirection=north;fillColor=#277116;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.s3;" value="&lt;b&gt;Checkpoint Bucket (S3)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#15803D;&quot;&gt;&lt;b&gt;(Epoch Weights &amp;amp; State)&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="68" width="68" x="93" y="255" as="geometry" />
+        </mxCell>
+        <mxCell id="sagemaker-box" parent="region" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;fontStyle=1;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;strokeColor=#7C3AED;strokeWidth=1.5;fillColor=#FAF5FF;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontColor=#5B21B6;dashed=0;" value="2. Amazon SageMaker Managed Training Cluster" vertex="1">
+          <mxGeometry height="425" width="635" x="315" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="sm-orchestrator" parent="sagemaker-box" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#0F172A;gradientColor=#60A337;gradientDirection=north;fillColor=#277116;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.sagemaker;" value="&lt;b&gt;SageMaker Training Job&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#5B21B6;&quot;&gt;use_spot_instances=True&lt;/font&gt;" vertex="1">
+          <mxGeometry height="72" width="72" x="45" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="spot-gpu-1" parent="sagemaker-box" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#0F172A;gradientColor=#F78E04;gradientDirection=north;fillColor=#D05C17;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.spot_instance;" value="&lt;b&gt;Managed Spot GPU (ml.g5)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#15803D;&quot;&gt;&lt;b&gt;~70% Off On-Demand&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="72" width="72" x="285" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="spot-gpu-2" parent="sagemaker-box" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#0F172A;gradientColor=#F78E04;gradientDirection=north;fillColor=#D05C17;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.spot_instance;" value="&lt;b&gt;Replacement Spot GPU&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#475569;&quot;&gt;(Auto-Resumed Node)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="72" width="72" x="285" y="255" as="geometry" />
+        </mxCell>
+        <mxCell id="model-registry" parent="sagemaker-box" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#0F172A;gradientColor=#60A337;gradientDirection=north;fillColor=#277116;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.sagemaker_model;" value="&lt;b&gt;Model Artifacts (S3)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#475569;&quot;&gt;(model.tar.gz Output)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="72" width="72" x="515" y="155" as="geometry" />
+        </mxCell>
+        <mxCell id="e-launch" edge="1" parent="sagemaker-box" source="sm-orchestrator" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#7C3AED;strokeWidth=2.2;fontSize=11;fontColor=#5B21B6;labelBackgroundColor=#FAF5FF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="spot-gpu-1" value="&lt;b&gt;2. Provision Spot&lt;/b&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-reclaim" edge="1" parent="sagemaker-box" source="spot-gpu-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#DC2626;strokeWidth=2;dashed=1;fontSize=11;fontColor=#B91C1C;labelBackgroundColor=#FAF5FF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="spot-gpu-2" value="&lt;b&gt;4. Spot Reclaimed → Auto-Replace&lt;/b&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-output" edge="1" parent="sagemaker-box" source="spot-gpu-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#16A34A;strokeWidth=2.2;fontSize=11;fontColor=#15803D;labelBackgroundColor=#FAF5FF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="model-registry" value="&lt;b&gt;6. Save Model&lt;/b&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="440" y="291" />
+              <mxPoint x="440" y="191" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-stream" edge="1" parent="region" source="s3-dataset" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#16A34A;strokeWidth=2.2;fontSize=11;fontColor=#15803D;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="sm-orchestrator" value="&lt;b&gt;1. Stream Shards&lt;/b&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-ckpt-save" edge="1" parent="region" source="spot-gpu-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#2563EB;strokeWidth=2;fontSize=11;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.8;entryX=1;entryY=0.25;" target="s3-checkpoints" value="&lt;b&gt;3. Sync Checkpoints&lt;/b&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="430" y="155" />
+              <mxPoint x="430" y="314" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-ckpt-resume" edge="1" parent="region" source="s3-checkpoints" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#16A34A;strokeWidth=2.2;fontSize=11;fontColor=#15803D;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.75;entryX=0;entryY=0.5;" target="spot-gpu-2" value="&lt;b&gt;5. Resume Last Epoch&lt;/b&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="430" y="348" />
+              <mxPoint x="430" y="333" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="finops-card" parent="region" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0FDF4;strokeColor=#16A34A;strokeWidth=1.5;fontColor=#14532D;fontSize=11;align=left;spacingLeft=10;spacingRight=8;" value="&lt;b&gt;FinOps Impact (ml.g5.2xlarge)&lt;/b&gt;&lt;br&gt;• On-Demand: ~$1.515/hr&lt;br&gt;• Managed Spot: &lt;b&gt;~$0.45/hr&lt;/b&gt;&lt;br&gt;• Savings: &lt;b&gt;~70% compute cut&lt;/b&gt;&lt;br&gt;• Fast File Mode: Zero EBS wait" vertex="1">
+          <mxGeometry height="118" width="185" x="968" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="guardrail-card" parent="region" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=1.5;fontColor=#92400E;fontSize=11;align=left;spacingLeft=10;spacingRight=8;" value="&lt;b&gt;Reliability Guardrails&lt;/b&gt;&lt;br&gt;• Set &lt;b&gt;max_wait &amp;gt;= 2x max_run&lt;/b&gt;&lt;br&gt;• Save weights every N steps&lt;br&gt;• Log metrics to CloudWatch&lt;br&gt;• Billed only for active run sec" vertex="1">
+          <mxGeometry height="118" width="185" x="968" y="182" as="geometry" />
+        </mxCell>
+        <mxCell id="tradeoff-note" parent="aws-cloud" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#93C5FD;strokeWidth=1.5;fontColor=#1E3A8A;fontSize=12;align=center;spacing=8;" value="&lt;b&gt;Key Trade-Off:&lt;/b&gt; Managed Spot Training cuts GPU training bills by up to ~70%, but total wall-clock completion time can vary during Spot capacity shortages—ideal for asynchronous training jobs, unsuitable for strict real-time retraining SLAs." vertex="1">
+          <mxGeometry height="48" width="1170" x="20" y="550" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
