@@ -54,6 +54,16 @@ IoT Rules Engine ──(3. Enqueue)──▶ Amazon SQS Queue ──(4. Batch Po
 - **Least-Privilege IoT & IAM Policies**:
   - Scope device X.509 certificates via IoT Policies strictly to `coldchain/telemetry/${iot:Connection.Thing.ThingName}` so a compromised sensor cannot spoof another reefer's `device_id`.
 
+## Reference Implementation
+
+The runnable Python `boto3` publisher, SQS batch worker, IAM policy, and `pytest` suite live in [`./Codebase/`](./Codebase/):
+- [`telemetry/models.py`](./Codebase/telemetry/models.py) — `SensorReading` validation and `2.0°C – 8.0°C` excursion checks.
+- [`telemetry/publisher.py`](./Codebase/telemetry/publisher.py) — `IoTTelemetryPublisher` (`iot-data` QoS 1 publisher with adaptive retries).
+- [`telemetry/worker.py`](./Codebase/telemetry/worker.py) — `ColdChainQueueWorker` polling SQS batches, writing `Decimal` telemetry items to DynamoDB, and alerting via SNS.
+- [`telemetry/cli.py`](./Codebase/telemetry/cli.py) — CLI entrypoint supporting `--mode publish` and `--mode consume`.
+- [`iam/iot-worker-policy.json`](./Codebase/iam/iot-worker-policy.json) — Least-privilege IAM policy template.
+- [`tests/test_worker.py`](./Codebase/tests/test_worker.py) — Offline `pytest` + `moto` unit tests.
+
 ## Key Trade-Offs
 
 | Decision | Choice Made | Alternative | Trade-Off & Rationale |

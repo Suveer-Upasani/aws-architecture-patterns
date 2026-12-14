@@ -1,0 +1,39 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "IoTCoreEdgeConnect",
+      "Effect": "Allow",
+      "Action": "iot:Connect",
+      "Resource": "arn:aws:iot:YOUR_REGION:YOUR_ACCOUNT_ID:client/reefer-*"
+    },
+    {
+      "Sid": "IoTCoreEdgePublish",
+      "Effect": "Allow",
+      "Action": "iot:Publish",
+      "Resource": "arn:aws:iot:YOUR_REGION:YOUR_ACCOUNT_ID:topic/coldchain/telemetry/*"
+    },
+    {
+      "Sid": "ColdChainQueueOperations",
+      "Effect": "Allow",
+      "Action": [
+        "sqs:ReceiveMessage",
+        "sqs:DeleteMessage",
+        "sqs:GetQueueAttributes"
+      ],
+      "Resource": "arn:aws:sqs:YOUR_REGION:YOUR_ACCOUNT_ID:coldchain-telemetry-q"
+    },
+    {
+      "Sid": "ColdChainDynamoDBWrite",
+      "Effect": "Allow",
+      "Action": "dynamodb:PutItem",
+      "Resource": "arn:aws:dynamodb:YOUR_REGION:YOUR_ACCOUNT_ID:table/ColdChainTelemetry"
+    },
+    {
+      "Sid": "ColdChainExcursionAlert",
+      "Effect": "Allow",
+      "Action": "sns:Publish",
+      "Resource": "arn:aws:sns:YOUR_REGION:YOUR_ACCOUNT_ID:coldchain-alerts"
+    }
+  ]
+}
