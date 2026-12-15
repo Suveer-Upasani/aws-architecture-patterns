@@ -17,6 +17,7 @@ This repository documents production-grade AWS cloud architectures with editable
 | [09-vpc-endpoint-finops-auditor](./09-vpc-endpoint-finops-auditor/) | VPC Gateway Endpoints (S3, DynamoDB), Interface Endpoints (PrivateLink), NAT Gateway, EC2 `boto3` | Eliminating NAT egress costs, paginated `boto3` FinOps auditor, read-only IAM policy |
 | [10-sagemaker-managed-spot-training](./10-sagemaker-managed-spot-training/) | Amazon SageMaker (Managed Spot), Amazon S3 (Fast File Mode + Checkpoints), CloudWatch | ~70% GPU training savings, S3 checkpoint auto-resumption, `max_wait >= 2x max_run` |
 | [11-iot-cold-chain-queue-telemetry](./11-iot-cold-chain-queue-telemetry/) | AWS IoT Core, IoT Rules Engine, SQS (Main + DLQ), Lambda (`boto3`), DynamoDB, Amazon SNS | TLS 1.3 MQTT ingestion, SQS burst buffering, batch persistence, `<2°C or >8°C` excursion alerts |
+| [12-step-functions-saga-order-fulfillment](./12-step-functions-saga-order-fulfillment/) | API Gateway, AWS Step Functions (Standard), Lambda, DynamoDB, Amazon EventBridge | Distributed order saga, atomic stock reservation, `Catch` compensating rollback, idempotency |
 
 ## How to Use
 

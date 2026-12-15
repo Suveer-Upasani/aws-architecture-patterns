@@ -1,0 +1,110 @@
+<mxfile host="app.diagrams.net" agent="AWS-SA-PostReady">
+  <diagram id="step-functions-saga-order" name="Step Functions Distributed Saga Pattern">
+    <mxGraphModel dx="1268" dy="833" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="740" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=21;fontColor=#0F172A;" value="&lt;b&gt;AWS Serverless Architecture: Distributed Order Saga with Step Functions &amp;amp; Compensating Rollbacks&lt;/b&gt;" vertex="1">
+          <mxGeometry height="36" width="1200" x="40" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="client-box" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;fontStyle=1;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;strokeColor=#475569;strokeWidth=1.5;fillColor=#F8FAFC;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontColor=#1E293B;dashed=1;" value="Checkout Client" vertex="1">
+          <mxGeometry height="260" width="160" x="22" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="client-icon" parent="client-box" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#0F172A;gradientColor=#4D72F3;gradientDirection=north;fillColor=#3334B9;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.client;" value="&lt;b&gt;Web / Mobile App&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#475569;&quot;&gt;POST /orders&lt;br&gt;(Idempotency Key)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="72" width="72" x="44" y="75" as="geometry" />
+        </mxCell>
+        <mxCell id="aws-cloud" parent="1" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=14;fontStyle=1;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_aws_cloud_alt;strokeColor=#334155;strokeWidth=2;fillColor=#F8FAFC;verticalAlign=top;align=left;spacingLeft=32;fontColor=#0F172A;dashed=0;" value="AWS Cloud" vertex="1">
+          <mxGeometry height="645" width="1045" x="210" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="region" parent="aws-cloud" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=13;fontStyle=1;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_region;strokeColor=#0284C7;strokeWidth=1.5;fillColor=#FFFFFF;verticalAlign=top;align=left;spacingLeft=32;fontColor=#0369A1;dashed=1;" value="AWS Region (ap-south-1)" vertex="1">
+          <mxGeometry height="508" width="1005" x="20" y="38" as="geometry" />
+        </mxCell>
+        <mxCell id="entry-tier" parent="region" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;fontStyle=1;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;strokeColor=#7C3AED;strokeWidth=1.5;fillColor=#F5F3FF;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontColor=#5B21B6;dashed=0;" value="1. API Ingress &amp; Saga Orchestrator" vertex="1">
+          <mxGeometry height="445" width="245" x="20" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="apigw" parent="entry-tier" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#0F172A;gradientColor=#FF5252;gradientDirection=north;fillColor=#C925D1;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.api_gateway;" value="&lt;b&gt;Amazon API Gateway&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#475569;&quot;&gt;REST Endpoint + Auth&lt;/font&gt;" vertex="1">
+          <mxGeometry height="72" width="72" x="86" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="sfn" parent="entry-tier" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#0F172A;gradientColor=#FF5252;gradientDirection=north;fillColor=#C925D1;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.step_functions;" value="&lt;b&gt;AWS Step Functions&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#5B21B6;&quot;&gt;Standard Saga Workflow&lt;/font&gt;" vertex="1">
+          <mxGeometry height="72" width="72" x="86" y="265" as="geometry" />
+        </mxCell>
+        <mxCell id="e-sfn" edge="1" parent="entry-tier" source="apigw" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#7C3AED;strokeWidth=2.2;fontSize=11;fontColor=#5B21B6;labelBackgroundColor=#F5F3FF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="sfn" value="&lt;b&gt;StartExecution&lt;/b&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="workers-tier" parent="region" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;fontStyle=1;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;strokeColor=#D97706;strokeWidth=1.5;fillColor=#FFFBEB;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontColor=#92400E;dashed=0;" value="2. Forward Steps &amp; Compensating Rollbacks" vertex="1">
+          <mxGeometry height="445" width="380" x="305" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="fn-reserve" parent="workers-tier" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#0F172A;gradientColor=#F78E04;gradientDirection=north;fillColor=#D05C17;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;" value="&lt;b&gt;1. ReserveInventory&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#15803D;&quot;&gt;Atomic Stock Lock&lt;/font&gt;" vertex="1">
+          <mxGeometry height="66" width="66" x="45" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="fn-payment" parent="workers-tier" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#0F172A;gradientColor=#F78E04;gradientDirection=north;fillColor=#D05C17;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;" value="&lt;b&gt;2. ChargePayment&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#475569;&quot;&gt;Gateway Capture&lt;/font&gt;" vertex="1">
+          <mxGeometry height="66" width="66" x="45" y="185" as="geometry" />
+        </mxCell>
+        <mxCell id="fn-ship" parent="workers-tier" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#0F172A;gradientColor=#F78E04;gradientDirection=north;fillColor=#D05C17;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;" value="&lt;b&gt;3. ConfirmShipment&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#15803D;&quot;&gt;Dispatch Label&lt;/font&gt;" vertex="1">
+          <mxGeometry height="66" width="66" x="45" y="315" as="geometry" />
+        </mxCell>
+        <mxCell id="fn-release" parent="workers-tier" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#0F172A;gradientColor=#F78E04;gradientDirection=north;fillColor=#D05C17;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;" value="&lt;b&gt;Compensate: ReleaseStock&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#B91C1C;&quot;&gt;Rollback on Failure&lt;/font&gt;" vertex="1">
+          <mxGeometry height="66" width="66" x="245" y="185" as="geometry" />
+        </mxCell>
+        <mxCell id="e-rollback" edge="1" parent="workers-tier" source="fn-payment" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#DC2626;strokeWidth=2;dashed=1;fontSize=11;fontColor=#B91C1C;labelBackgroundColor=#FFFBEB;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="fn-release" value="&lt;b&gt;Catch Error&lt;/b&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="state-tier" parent="region" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;fontStyle=1;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;strokeColor=#2563EB;strokeWidth=1.5;fillColor=#EFF6FF;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontColor=#1E3A8A;dashed=0;" value="3. Durable State &amp; Event Fanout" vertex="1">
+          <mxGeometry height="445" width="265" x="720" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="ddb" parent="state-tier" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#0F172A;gradientColor=#4D72F3;gradientDirection=north;fillColor=#3334B9;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.dynamodb;" value="&lt;b&gt;Amazon DynamoDB&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#475569;&quot;&gt;Orders &amp;amp; Inventory State&lt;/font&gt;" vertex="1">
+          <mxGeometry height="72" width="72" x="96" y="75" as="geometry" />
+        </mxCell>
+        <mxCell id="eb" parent="state-tier" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#0F172A;gradientColor=#FF5252;gradientDirection=north;fillColor=#C925D1;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.eventbridge;" value="&lt;b&gt;Amazon EventBridge&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#475569;&quot;&gt;OrderConfirmed / Failed&lt;/font&gt;" vertex="1">
+          <mxGeometry height="72" width="72" x="96" y="265" as="geometry" />
+        </mxCell>
+        <mxCell id="e-sfn-1" edge="1" parent="region" source="sfn" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#16A34A;strokeWidth=2;fontSize=10;fontColor=#15803D;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.25;entryX=0;entryY=0.5;" target="fn-reserve" value="&lt;b&gt;Step 1&lt;/b&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="285" y="325" />
+              <mxPoint x="285" y="130" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-sfn-2" edge="1" parent="region" source="sfn" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#16A34A;strokeWidth=2;fontSize=10;fontColor=#15803D;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="fn-payment" value="&lt;b&gt;Step 2&lt;/b&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="285" y="343" />
+              <mxPoint x="285" y="260" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-sfn-3" edge="1" parent="region" source="sfn" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#16A34A;strokeWidth=2;fontSize=10;fontColor=#15803D;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.75;entryX=0;entryY=0.5;" target="fn-ship" value="&lt;b&gt;Step 3&lt;/b&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="285" y="361" />
+              <mxPoint x="285" y="390" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-to-ddb" edge="1" parent="region" source="fn-reserve" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#2563EB;strokeWidth=2;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="ddb" value="&lt;b&gt;Conditional Write&lt;/b&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="702" y="130" />
+              <mxPoint x="702" y="153" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-to-eb" edge="1" parent="region" source="fn-ship" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#7C3AED;strokeWidth=2;fontSize=10;fontColor=#5B21B6;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="eb" value="&lt;b&gt;PutEvents&lt;/b&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="702" y="390" />
+              <mxPoint x="702" y="343" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tradeoff-note" parent="aws-cloud" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#93C5FD;strokeWidth=1.5;fontColor=#1E3A8A;fontSize=12;align=center;spacing=8;" value="&lt;b&gt;Key Trade-Off:&lt;/b&gt; AWS Step Functions Standard Workflows charge per state transition and add workflow orchestration latency compared to choreography over EventBridge alone, but guarantee visual auditability, idempotent retries, and deterministic compensating rollbacks across multi-service transactions." vertex="1">
+          <mxGeometry height="52" width="1005" x="20" y="568" as="geometry" />
+        </mxCell>
+        <mxCell id="e-client-api" edge="1" parent="1" source="client-icon" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#7C3AED;strokeWidth=2.2;fontSize=11;fontColor=#5B21B6;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="apigw" value="&lt;b&gt;HTTPS&lt;/b&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
