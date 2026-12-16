@@ -1,0 +1,139 @@
+<mxfile host="app.diagrams.net" agent="AWS-SA-PostReady">
+  <diagram id="unified-aws-observability-pipeline" name="Unified AWS Observability &amp; Monitoring Pipeline">
+    <mxGraphModel dx="1268" dy="833" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="740" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=21;fontColor=#0F172A;" value="&lt;b&gt;AWS Observability Architecture: Unified OpenTelemetry (ADOT) Metrics, Traces &amp;amp; Alerting&lt;/b&gt;" vertex="1">
+          <mxGeometry height="36" width="1200" x="40" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="oncall-box" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;fontStyle=1;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;strokeColor=#475569;strokeWidth=1.5;fillColor=#F8FAFC;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontColor=#1E293B;dashed=1;" value="SRE / On-Call" vertex="1">
+          <mxGeometry height="280" width="160" x="1098" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="sre-icon" parent="oncall-box" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#0F172A;gradientColor=#4D72F3;gradientDirection=north;fillColor=#3334B9;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.users;" value="&lt;b&gt;Ops &amp;amp; Dev Teams&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#475569;&quot;&gt;Slack / PagerDuty&lt;br&gt;&amp;amp; Live Dashboards&lt;/font&gt;" vertex="1">
+          <mxGeometry height="72" width="72" x="44" y="85" as="geometry" />
+        </mxCell>
+        <mxCell id="aws-cloud" parent="1" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=14;fontStyle=1;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_aws_cloud_alt;strokeColor=#334155;strokeWidth=2;fillColor=#F8FAFC;verticalAlign=top;align=left;spacingLeft=32;fontColor=#0F172A;dashed=0;" value="AWS Cloud" vertex="1">
+          <mxGeometry height="645" width="1055" x="20" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="region" parent="aws-cloud" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=13;fontStyle=1;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_region;strokeColor=#0284C7;strokeWidth=1.5;fillColor=#FFFFFF;verticalAlign=top;align=left;spacingLeft=32;fontColor=#0369A1;dashed=1;" value="AWS Region (ap-south-1)" vertex="1">
+          <mxGeometry height="508" width="1015" x="20" y="38" as="geometry" />
+        </mxCell>
+        <mxCell id="ingest-tier" parent="region" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;fontStyle=1;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;strokeColor=#D97706;strokeWidth=1.5;fillColor=#FFFBEB;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontColor=#92400E;dashed=0;" value="1. Workloads &amp; OTLP Collector" vertex="1">
+          <mxGeometry height="445" width="285" x="20" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="ecs" parent="ingest-tier" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#0F172A;gradientColor=#F78E04;gradientDirection=north;fillColor=#D05C17;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ecs;" value="&lt;b&gt;ECS Fargate&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#475569;&quot;&gt;Microservices + SDK&lt;/font&gt;" vertex="1">
+          <mxGeometry height="66" width="66" x="24" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="lambda" parent="ingest-tier" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#0F172A;gradientColor=#F78E04;gradientDirection=north;fillColor=#D05C17;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;" value="&lt;b&gt;AWS Lambda&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#475569;&quot;&gt;ADOT Lambda Layer&lt;/font&gt;" vertex="1">
+          <mxGeometry height="66" width="66" x="24" y="255" as="geometry" />
+        </mxCell>
+        <mxCell id="adot" parent="ingest-tier" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#0F172A;gradientColor=#FF5252;gradientDirection=north;fillColor=#C925D1;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.distro_for_opentelemetry;" value="&lt;b&gt;ADOT Collector&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#92400E;&quot;&gt;Batch &amp;amp; Fanout&lt;br&gt;(gRPC / HTTP)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="72" width="72" x="180" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="e-ecs-adot" edge="1" parent="ingest-tier" source="ecs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#D97706;strokeWidth=2;fontSize=10;fontColor=#92400E;labelBackgroundColor=#FFFBEB;exitX=1;exitY=0.5;entryX=0;entryY=0.35;" target="adot" value="&lt;b&gt;OTLP&lt;/b&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-lmb-adot" edge="1" parent="ingest-tier" source="lambda" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#D97706;strokeWidth=2;fontSize=10;fontColor=#92400E;labelBackgroundColor=#FFFBEB;exitX=1;exitY=0.5;entryX=0;entryY=0.65;" target="adot" value="&lt;b&gt;OTLP&lt;/b&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pillars-tier" parent="region" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;fontStyle=1;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;strokeColor=#2563EB;strokeWidth=1.5;fillColor=#EFF6FF;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontColor=#1E3A8A;dashed=0;" value="2. Three-Pillar Telemetry Backends" vertex="1">
+          <mxGeometry height="445" width="335" x="345" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="amp" parent="pillars-tier" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#0F172A;gradientColor=#F78E04;gradientDirection=north;fillColor=#D05C17;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.managed_service_for_prometheus;" value="&lt;b&gt;Amazon Managed Prometheus&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#15803D;&quot;&gt;High-Cardinality Metrics (PromQL)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="66" width="66" x="134" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="xray" parent="pillars-tier" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#0F172A;gradientColor=#FF5252;gradientDirection=north;fillColor=#C925D1;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.xray;" value="&lt;b&gt;AWS X-Ray &amp;amp; App Signals&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#475569;&quot;&gt;Distributed Traces &amp;amp; p99 Latency&lt;/font&gt;" vertex="1">
+          <mxGeometry height="66" width="66" x="134" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="cw" parent="pillars-tier" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#0F172A;gradientColor=#FF5252;gradientDirection=north;fillColor=#C925D1;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudwatch;" value="&lt;b&gt;Amazon CloudWatch&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#B91C1C;&quot;&gt;Structured Logs + 5xx Metric Alarms&lt;/font&gt;" vertex="1">
+          <mxGeometry height="66" width="66" x="134" y="315" as="geometry" />
+        </mxCell>
+        <mxCell id="ops-tier" parent="region" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;fontStyle=1;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;strokeColor=#7C3AED;strokeWidth=1.5;fillColor=#F5F3FF;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontColor=#5B21B6;dashed=0;" value="3. Visualization &amp; Incident Alerting" vertex="1">
+          <mxGeometry height="445" width="275" x="720" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="amg" parent="ops-tier" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#0F172A;gradientColor=#F78E04;gradientDirection=north;fillColor=#D05C17;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.managed_grafana;" value="&lt;b&gt;Amazon Managed Grafana&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#5B21B6;&quot;&gt;Unified Single-Pane Dashboards&lt;/font&gt;" vertex="1">
+          <mxGeometry height="72" width="72" x="101" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="sns" parent="ops-tier" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#0F172A;gradientColor=#FF5252;gradientDirection=north;fillColor=#C925D1;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.sns;" value="&lt;b&gt;Amazon SNS&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#B91C1C;&quot;&gt;prod-observability-alerts&lt;/font&gt;" vertex="1">
+          <mxGeometry height="72" width="72" x="101" y="305" as="geometry" />
+        </mxCell>
+        <mxCell id="e-adot-amp" edge="1" parent="region" source="adot" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#16A34A;strokeWidth=2;fontSize=10;fontColor=#15803D;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.25;entryX=0;entryY=0.5;" target="amp" value="&lt;b&gt;Metrics&lt;/b&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="325" y="220" />
+              <mxPoint x="325" y="123" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-adot-xray" edge="1" parent="region" source="adot" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#2563EB;strokeWidth=2;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="xray" value="&lt;b&gt;Traces&lt;/b&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="325" y="238" />
+              <mxPoint x="325" y="255" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-adot-cw" edge="1" parent="region" source="adot" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#DC2626;strokeWidth=2;fontSize=10;fontColor=#B91C1C;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.75;entryX=0;entryY=0.5;" target="cw" value="&lt;b&gt;Logs&lt;/b&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="325" y="256" />
+              <mxPoint x="325" y="390" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-amp-amg" edge="1" parent="region" source="amp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#16A34A;strokeWidth=2;fontSize=10;fontColor=#15803D;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.25;" target="amg" value="&lt;b&gt;PromQL&lt;/b&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="123" />
+              <mxPoint x="700" y="165" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-xray-amg" edge="1" parent="region" source="xray" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#2563EB;strokeWidth=2;fontSize=10;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="amg" value="&lt;b&gt;Trace API&lt;/b&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="255" />
+              <mxPoint x="700" y="183" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-cw-amg" edge="1" parent="region" source="cw" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#7C3AED;strokeWidth=2;fontSize=10;fontColor=#5B21B6;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.25;entryX=0;entryY=0.75;" target="amg" value="&lt;b&gt;Log Insights&lt;/b&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="373" />
+              <mxPoint x="700" y="201" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-cw-sns" edge="1" parent="region" source="cw" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#DC2626;strokeWidth=2.2;dashed=1;fontSize=10;fontColor=#B91C1C;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.75;entryX=0;entryY=0.5;" target="sns" value="&lt;b&gt;5xx Alarm&lt;/b&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="406" />
+              <mxPoint x="700" y="383" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tradeoff-note" parent="aws-cloud" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#93C5FD;strokeWidth=1.5;fontColor=#1E3A8A;fontSize=12;align=center;spacing=8;" value="&lt;b&gt;Key Trade-Off:&lt;/b&gt; Running ADOT sidecars adds minor memory overhead and multi-service ingestion costs across AMP, X-Ray, and CloudWatch, but decouples app instrumentation from vendor lock-in while unifying high-cardinality PromQL metrics, distributed traces, and structured logs in Grafana." vertex="1">
+          <mxGeometry height="52" width="1015" x="20" y="568" as="geometry" />
+        </mxCell>
+        <mxCell id="e-amg-sre" edge="1" parent="1" source="amg" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#7C3AED;strokeWidth=2.2;fontSize=11;fontColor=#5B21B6;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.35;" target="sre-icon" value="&lt;b&gt;SSO / SigV4&lt;/b&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1085" y="287" />
+              <mxPoint x="1085" y="290" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-sns-sre" edge="1" parent="1" source="sns" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#DC2626;strokeWidth=2.2;dashed=1;fontSize=11;fontColor=#B91C1C;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.75;" target="sre-icon" value="&lt;b&gt;Webhook / SMS&lt;/b&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1085" y="487" />
+              <mxPoint x="1085" y="319" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
