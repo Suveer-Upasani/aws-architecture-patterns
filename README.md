@@ -19,6 +19,7 @@ This repository documents production-grade AWS cloud architectures with editable
 | [11-iot-cold-chain-queue-telemetry](./11-iot-cold-chain-queue-telemetry/) | AWS IoT Core, IoT Rules Engine, SQS (Main + DLQ), Lambda (`boto3`), DynamoDB, Amazon SNS | TLS 1.3 MQTT ingestion, SQS burst buffering, batch persistence, `<2°C or >8°C` excursion alerts |
 | [12-step-functions-saga-order-fulfillment](./12-step-functions-saga-order-fulfillment/) | API Gateway, AWS Step Functions (Standard), Lambda, DynamoDB, Amazon EventBridge | Distributed order saga, atomic stock reservation, `Catch` compensating rollback, idempotency |
 | [13-observability-arch](./13-observability-arch/) | ECS Fargate, AWS Lambda, ADOT Collector, Amazon Managed Prometheus, AWS X-Ray, CloudWatch, Amazon Managed Grafana, SNS | OTLP three-pillar fanout (metrics, traces, logs), PromQL + Trace API + Log Insights dashboards, 5xx incident alerting |
+| [14-private-rds-local-tunnel](./14-private-rds-local-tunnel/) | Amazon VPC, Internet Gateway, EC2 Bastion (`t3.micro`), Amazon RDS, Security Groups | Zero public DB exposure, SSH/SSM local port forwarding (`localhost:5433 → 5432`), chained Security Groups |
 
 ## How to Use
 
