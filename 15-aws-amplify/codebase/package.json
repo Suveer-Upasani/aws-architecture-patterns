@@ -1,0 +1,29 @@
+{
+  "name": "amplify-gen2-ai-notes",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "sandbox": "npx ampx sandbox"
+  },
+  "dependencies": {
+    "@aws-amplify/ui-react": "^6.5.0",
+    "aws-amplify": "^6.6.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@aws-amplify/backend": "^1.4.0",
+    "@aws-amplify/backend-cli": "^1.2.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^4.3.2",
+    "aws-cdk-lib": "^2.160.0",
+    "constructs": "^10.3.0",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.10"
+  }
+}

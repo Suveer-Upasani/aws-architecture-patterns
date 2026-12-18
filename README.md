@@ -20,6 +20,7 @@ This repository documents production-grade AWS cloud architectures with editable
 | [12-step-functions-saga-order-fulfillment](./12-step-functions-saga-order-fulfillment/) | API Gateway, AWS Step Functions (Standard), Lambda, DynamoDB, Amazon EventBridge | Distributed order saga, atomic stock reservation, `Catch` compensating rollback, idempotency |
 | [13-observability-arch](./13-observability-arch/) | ECS Fargate, AWS Lambda, ADOT Collector, Amazon Managed Prometheus, AWS X-Ray, CloudWatch, Amazon Managed Grafana, SNS | OTLP three-pillar fanout (metrics, traces, logs), PromQL + Trace API + Log Insights dashboards, 5xx incident alerting |
 | [14-private-rds-local-tunnel](./14-private-rds-local-tunnel/) | Amazon VPC, Internet Gateway, EC2 Bastion (`t3.micro`), Amazon RDS, Security Groups | Zero public DB exposure, SSH/SSM local port forwarding (`localhost:5433 → 5432`), chained Security Groups |
+| [15-aws-amplify](./15-aws-amplify/) | AWS Amplify Gen 2, Cognito, AppSync, DynamoDB, Lambda, Amazon Bedrock | TypeScript-first full-stack IaC, owner-scoped DynamoDB CRUD, Lambda custom query, end-to-end type safety |
 
 ## How to Use
 
