@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" agent="ArchMotion Architecture Studio" version="24.7.0" type="device">
+  <diagram id="arch-a1befecfcf3478c3" name="Keyless CI/CD Deployments with GitHub Actions and AWS OIDC">
+    <mxGraphModel dx="1638" dy="814" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1638" pageHeight="814" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="arch_title" value="&lt;b&gt;Keyless CI/CD Deployments with GitHub Actions and AWS OIDC&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontSize=19;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="44" y="18" width="1550" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="arch_subtitle" value="us-east-1 · Layout: layered" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontSize=11;fontColor=#64748B;" vertex="1" parent="1">
+          <mxGeometry x="44" y="46" width="1550" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="cmp_comp-dev" value="&lt;b&gt;Software Developer&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#475569;&quot;&gt;Source Contributor&lt;/font&gt;" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#232F3E;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.user;" vertex="1" parent="1">
+          <mxGeometry x="789" y="94" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="bnd_aws-cloud" value="AWS Cloud" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=1;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_aws_cloud_alt;strokeColor=#232F3E;strokeWidth=2;fillColor=none;verticalAlign=top;align=left;spacingLeft=32;spacingTop=6;fontColor=#232F3E;dashed=0;" vertex="1" parent="1">
+          <mxGeometry x="44" y="262" width="1248" height="460" as="geometry" />
+        </mxCell>
+        <mxCell id="bnd_region-main" value="us-east-1" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=1;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_region;strokeColor=#00A4A6;strokeWidth=1;fillColor=none;verticalAlign=top;align=left;spacingLeft=32;spacingTop=6;fontColor=#147EBA;dashed=1;" vertex="1" parent="bnd_aws-cloud">
+          <mxGeometry x="32" y="48" width="1184" height="384" as="geometry" />
+        </mxCell>
+        <mxCell id="cmp_comp-lambda-app" value="&lt;b&gt;Application Lambda&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#475569;&quot;&gt;Serverless Workload&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px;color:#0284C7;&quot;&gt;&lt;b&gt;Multi-AZ&lt;/b&gt;&lt;/font&gt;" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;" vertex="1" parent="bnd_region-main">
+          <mxGeometry x="443" y="54" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="cmp_comp-s3-artifacts" value="&lt;b&gt;Application S3 Bucket&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#475569;&quot;&gt;Artifact Storage&lt;/font&gt;" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#7AA116;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.s3;" vertex="1" parent="bnd_region-main">
+          <mxGeometry x="681" y="60" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="cmp_comp-iam-oidc" value="&lt;b&gt;IAM OIDC Provider&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#475569;&quot;&gt;Identity Federation Provider&lt;/font&gt;" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#DD344C;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.identity_and_access_management;" vertex="1" parent="bnd_region-main">
+          <mxGeometry x="86" y="240" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="cmp_comp-iam-role" value="&lt;b&gt;CI/CD Deployment IAM Role&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#475569;&quot;&gt;Federated AssumeRole Target&lt;/font&gt;" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#DD344C;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.iam_role;" vertex="1" parent="bnd_region-main">
+          <mxGeometry x="324" y="240" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="cmp_comp-cloudtrail" value="&lt;b&gt;AWS CloudTrail&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#475569;&quot;&gt;Security Audit Trail&lt;/font&gt;" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudtrail;" vertex="1" parent="bnd_region-main">
+          <mxGeometry x="562" y="240" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="cmp_comp-kms" value="&lt;b&gt;Deployment KMS Key&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#475569;&quot;&gt;KMS Cryptographic Master Key&lt;/font&gt;" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#DD344C;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.key_management_service;" vertex="1" parent="bnd_region-main">
+          <mxGeometry x="800" y="240" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="cmp_comp-cloudwatch" value="&lt;b&gt;CloudWatch Logs and Metrics&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#475569;&quot;&gt;Operational Telemetry&lt;/font&gt;" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudwatch;" vertex="1" parent="bnd_region-main">
+          <mxGeometry x="1038" y="240" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="bnd_ext-github" value="GitHub Environment" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;strokeColor=#64748B;strokeWidth=1.2;fillColor=#F8FAFC;verticalAlign=top;align=left;spacingLeft=14;spacingTop=8;fontSize=12;fontStyle=1;fontColor=#334155;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;" vertex="1" parent="1">
+          <mxGeometry x="1362" y="393" width="232" height="198" as="geometry" />
+        </mxCell>
+        <mxCell id="cmp_comp-gh-runner" value="&lt;b&gt;GitHub Actions Runner&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#475569;&quot;&gt;CI/CD Orchestrator&lt;/font&gt;" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;gradientColor=#4D72F3;gradientDirection=north;fillColor=#3334B9;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.client;" vertex="1" parent="bnd_ext-github">
+          <mxGeometry x="86" y="54" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_conn-dev-push" value="1. Git Push Event" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=8;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E293B;strokeWidth=1.8;dashed=0;endArrow=block;endFill=1;endSize=6;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.8;entryY=0.0;entryDx=0;entryDy=0;fontSize=9;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;labelBorderColor=none;" edge="1" parent="1" source="cmp_comp-dev" target="cmp_comp-gh-runner">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="819.0" y="172.0" />
+              <mxPoint x="1496.0" y="172.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_conn-oidc-token-req" value="2. Present OIDC JWT" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=8;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#DC2626;strokeWidth=1.6;dashed=0;endArrow=block;endFill=1;endSize=6;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;fontSize=9;fontColor=#DC2626;labelBackgroundColor=#FFFFFF;labelBorderColor=none;" edge="1" parent="1" source="cmp_comp-gh-runner" target="cmp_comp-iam-oidc">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1478.0" y="532.0" />
+              <mxPoint x="192.0" y="532.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_conn-oidc-assume-role" value="3. AssumeRoleWithWebIdentity" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=8;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#DC2626;strokeWidth=1.6;dashed=0;endArrow=block;endFill=1;endSize=6;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;fontSize=9;fontColor=#DC2626;labelBackgroundColor=#FFFFFF;labelBorderColor=none;" edge="1" parent="1" source="cmp_comp-iam-oidc" target="cmp_comp-iam-role">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_conn-runner-deploy-s3" value="4. Upload Artifacts" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=8;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E293B;strokeWidth=1.8;dashed=0;endArrow=block;endFill=1;endSize=6;exitX=0.5;exitY=0.0;exitDx=0;exitDy=0;entryX=0.5;entryY=1.0;entryDx=0;entryDy=0;fontSize=9;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;labelBorderColor=none;" edge="1" parent="1" source="cmp_comp-gh-runner" target="cmp_comp-s3-artifacts">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1320.0" y="447.0" />
+              <mxPoint x="1320.0" y="430.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_conn-runner-deploy-lambda" value="5. Update Function Code" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=8;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6D28D9;strokeWidth=1.5;dashed=0;endArrow=block;endFill=1;endSize=6;exitX=0.2;exitY=0.0;exitDx=0;exitDy=0;entryX=0.5;entryY=1.0;entryDx=0;entryDy=0;fontSize=9;fontColor=#6D28D9;labelBackgroundColor=#FFFFFF;labelBorderColor=none;" edge="1" parent="1" source="cmp_comp-gh-runner" target="cmp_comp-lambda-app">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1460.0" y="297.0" />
+              <mxPoint x="549.0" y="297.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_conn-s3-kms" value="6. SSE-KMS Encryption" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=8;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#DC2626;strokeWidth=1.4;dashed=1;dashPattern=5 4;endArrow=block;endFill=1;endSize=6;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;fontSize=9;fontColor=#DC2626;labelBackgroundColor=#FFFFFF;labelBorderColor=none;" edge="1" parent="1" source="cmp_comp-s3-artifacts" target="cmp_comp-kms">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="835.0" y="400.0" />
+              <mxPoint x="835.0" y="580.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_conn-iam-cloudtrail" value="7. Audit STS API Event" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=8;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7C3AED;strokeWidth=1.4;dashed=1;dashPattern=5 4;endArrow=block;endFill=1;endSize=6;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;fontSize=9;fontColor=#7C3AED;labelBackgroundColor=#FFFFFF;labelBorderColor=none;" edge="1" parent="1" source="cmp_comp-iam-role" target="cmp_comp-cloudtrail">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_conn-lambda-cw" value="8. Execution Telemetry" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=8;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7C3AED;strokeWidth=1.4;dashed=1;dashPattern=5 4;endArrow=block;endFill=1;endSize=6;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;fontSize=9;fontColor=#7C3AED;labelBackgroundColor=#FFFFFF;labelBorderColor=none;" edge="1" parent="1" source="cmp_comp-lambda-app" target="cmp_comp-cloudwatch">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="597.0" y="394.0" />
+              <mxPoint x="597.0" y="691.8" />
+              <mxPoint x="1096.0" y="691.8" />
+              <mxPoint x="1096.0" y="580.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend_data___request" value="━━ Data / Request" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontSize=10;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="44" y="740" width="124" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_auth" value="━━ Auth" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontSize=10;fontColor=#DC2626;" vertex="1" parent="1">
+          <mxGeometry x="172" y="740" width="124" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_monitoring___logs" value="┄┄ Monitoring / Logs" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontSize=10;fontColor=#7C3AED;" vertex="1" parent="1">
+          <mxGeometry x="300" y="740" width="124" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_security" value="┄┄ Security" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontSize=10;fontColor=#DC2626;" vertex="1" parent="1">
+          <mxGeometry x="428" y="740" width="124" height="22" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

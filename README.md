@@ -21,6 +21,7 @@ This repository documents production-grade AWS cloud architectures with editable
 | [13-observability-arch](./13-observability-arch/) | ECS Fargate, AWS Lambda, ADOT Collector, Amazon Managed Prometheus, AWS X-Ray, CloudWatch, Amazon Managed Grafana, SNS | OTLP three-pillar fanout (metrics, traces, logs), PromQL + Trace API + Log Insights dashboards, 5xx incident alerting |
 | [14-private-rds-local-tunnel](./14-private-rds-local-tunnel/) | Amazon VPC, Internet Gateway, EC2 Bastion (`t3.micro`), Amazon RDS, Security Groups | Zero public DB exposure, SSH/SSM local port forwarding (`localhost:5433 → 5432`), chained Security Groups |
 | [15-aws-amplify](./15-aws-amplify/) | AWS Amplify Gen 2, Cognito, AppSync, DynamoDB, Lambda, Amazon Bedrock | TypeScript-first full-stack IaC, owner-scoped DynamoDB CRUD, Lambda custom query, end-to-end type safety |
+| [16-keyless-ci-cd](./16-keyless-ci-cd/) | IAM OIDC Provider, STS (`AssumeRoleWithWebIdentity`), GitHub Actions, S3, KMS, Lambda, CloudTrail, CloudWatch | Keyless CI/CD federation, branch-scoped OIDC trust policy, SSE-KMS artifact encryption, CloudTrail auditability |
 
 ## How to Use
 
