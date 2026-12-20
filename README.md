@@ -22,6 +22,7 @@ This repository documents production-grade AWS cloud architectures with editable
 | [14-private-rds-local-tunnel](./14-private-rds-local-tunnel/) | Amazon VPC, Internet Gateway, EC2 Bastion (`t3.micro`), Amazon RDS, Security Groups | Zero public DB exposure, SSH/SSM local port forwarding (`localhost:5433 → 5432`), chained Security Groups |
 | [15-aws-amplify](./15-aws-amplify/) | AWS Amplify Gen 2, Cognito, AppSync, DynamoDB, Lambda, Amazon Bedrock | TypeScript-first full-stack IaC, owner-scoped DynamoDB CRUD, Lambda custom query, end-to-end type safety |
 | [16-keyless-ci-cd](./16-keyless-ci-cd/) | IAM OIDC Provider, STS (`AssumeRoleWithWebIdentity`), GitHub Actions, S3, KMS, Lambda, CloudTrail, CloudWatch | Keyless CI/CD federation, branch-scoped OIDC trust policy, SSE-KMS artifact encryption, CloudTrail auditability |
+| [17-serverless-intelligent-document-processing-and-summarization-pla](./17-serverless-intelligent-document-processing-and-summarization-pla/) | End User, AWS WAF, Amazon CloudFront, Amazon API Gateway, Amazon S3, AWS Step Functions, AWS Lambda, Amazon Bedrock | Serverless Intelligent Document Processing and Summarization Platform — End-to-end serverless architecture for document ingestion, optical character parsing, generative AI summari... |
 
 ## How to Use
 
