@@ -23,6 +23,7 @@ This repository documents production-grade AWS cloud architectures with editable
 | [15-aws-amplify](./15-aws-amplify/) | AWS Amplify Gen 2, Cognito, AppSync, DynamoDB, Lambda, Amazon Bedrock | TypeScript-first full-stack IaC, owner-scoped DynamoDB CRUD, Lambda custom query, end-to-end type safety |
 | [16-keyless-ci-cd](./16-keyless-ci-cd/) | IAM OIDC Provider, STS (`AssumeRoleWithWebIdentity`), GitHub Actions, S3, KMS, Lambda, CloudTrail, CloudWatch | Keyless CI/CD federation, branch-scoped OIDC trust policy, SSE-KMS artifact encryption, CloudTrail auditability |
 | [17-serverless-intelligent-document-processing-and-summarization-pla](./17-serverless-intelligent-document-processing-and-summarization-pla/) | End User, AWS WAF, Amazon CloudFront, Amazon API Gateway, Amazon S3, AWS Step Functions, AWS Lambda, Amazon Bedrock | Serverless Intelligent Document Processing and Summarization Platform — End-to-end serverless architecture for document ingestion, optical character parsing, generative AI summari... |
+| [18-event-driven-order-processing](./18/) | API Gateway, Lambda, DynamoDB, SNS, SQS (Main + DLQ), Amazon SES, CloudWatch | `POST /orders` ingestion, order state tracking, SNS-to-SQS fan-out, DLQ alarms and ops alerts |
 
 ## How to Use
 
@@ -32,4 +33,3 @@ This repository documents production-grade AWS cloud architectures with editable
 ---
 
 Maintained by [Suveer Upasani](https://suveer.dev) ([GitHub](https://github.com/Suveer-Upasani/aws-architecture-patterns)).
-
