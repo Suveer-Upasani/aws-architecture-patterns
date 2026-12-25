@@ -1,8 +1,34 @@
-# AWS Architecture Patterns
+<div align="center">
 
-This repository documents production-grade AWS cloud architectures with editable `.drawio` source files and high-resolution reference diagrams. Each pattern details system data flows, failure modes, operational hardening, and scaling or cost trade-offs.
+# ☁️ AWS Architecture Patterns ⚡
 
-## Architecture Index
+### Real problems. Clean diagrams. Honest trade-offs.
+
+![Patterns](https://img.shields.io/badge/Patterns-19-FF9900?style=for-the-badge)
+![AWS](https://img.shields.io/badge/Built_on-AWS-232F3E?style=for-the-badge)
+![draw.io](https://img.shields.io/badge/Diagrams-draw.io-F08705?style=for-the-badge&logo=diagramsdotnet&logoColor=white)
+
+[![Website](https://img.shields.io/badge/Website-suveer.dev-2ea44f?style=for-the-badge)](https://suveer.dev)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/suveer-k-upasani/)
+[![X](https://img.shields.io/badge/Follow-@SuveerUpasani-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/SuveerUpasani)
+
+</div>
+
+---
+
+👋 **Welcome!** This repository documents production-grade AWS cloud architectures with editable `.drawio` source files and high-resolution reference diagrams. Each pattern details system data flows, failure modes, operational hardening, and scaling or cost trade-offs.
+
+## 🧭 Pick Your Adventure
+
+| I want to explore... | Start here |
+| :--- | :--- |
+| 📨 **Event-driven systems** | [Image processing](./01-event-driven-image-processing/) · [Fan-out + DLQ](./04-event-driven-fanout-dlq/) · [Saga orders](./12-step-functions-saga-order-fulfillment/) · [Order processing](./18/) |
+| 🤖 **AI and ML** | [Document processing](./17-serverless-intelligent-document-processing-and-summarization-pla/) · [Zero-trust RAG](./19-zero-trust-multi-tenant-RAG-%26-PII-guardrail-pipeline/) · [Spot training](./10-sagemaker-managed-spot-training/) |
+| 🔐 **Security and networking** | [Three-tier VPC](./02-three-tier-aws-vpc/) · [CloudFront OAC](./05-cloudfront-s3-oac/) · [Private RDS tunnel](./14-private-rds-local-tunnel/) |
+| 🚀 **CI/CD and scaling** | [Blue/Green](./06-aws-cicd-blue-green/) · [Keyless CI/CD](./16-keyless-ci-cd/) · [ECS scaling](./07-ecs-scaling/) |
+| 💰 **Cost savings** | [VPC endpoint auditor](./09-vpc-endpoint-finops-auditor/) · [ECS with Spot](./07-ecs-scaling/) · [SageMaker Spot](./10-sagemaker-managed-spot-training/) |
+
+## 🗂️ Architecture Index
 
 | Pattern | Core AWS Services | Key Architectural Focus |
 | :--- | :--- | :--- |
@@ -24,12 +50,23 @@ This repository documents production-grade AWS cloud architectures with editable
 | [16-keyless-ci-cd](./16-keyless-ci-cd/) | IAM OIDC Provider, STS (`AssumeRoleWithWebIdentity`), GitHub Actions, S3, KMS, Lambda, CloudTrail, CloudWatch | Keyless CI/CD federation, branch-scoped OIDC trust policy, SSE-KMS artifact encryption, CloudTrail auditability |
 | [17-serverless-intelligent-document-processing-and-summarization-pla](./17-serverless-intelligent-document-processing-and-summarization-pla/) | End User, AWS WAF, Amazon CloudFront, Amazon API Gateway, Amazon S3, AWS Step Functions, AWS Lambda, Amazon Bedrock | Serverless Intelligent Document Processing and Summarization Platform — End-to-end serverless architecture for document ingestion, optical character parsing, generative AI summari... |
 | [18-event-driven-order-processing](./18/) | API Gateway, Lambda, DynamoDB, SNS, SQS (Main + DLQ), Amazon SES, CloudWatch | `POST /orders` ingestion, order state tracking, SNS-to-SQS fan-out, DLQ alarms and ops alerts |
+| [19-zero-trust-multi-tenant-RAG-&-PII-guardrail-pipeline](./19-zero-trust-multi-tenant-RAG-%26-PII-guardrail-pipeline/) | API Gateway, Amazon Bedrock Guardrails, AWS Lambda, Amazon OpenSearch Serverless, Amazon Bedrock, CloudWatch Logs | JWT-derived `tenant_id` filtering, prompt PII masking, metadata-filtered vector search, masked audit trail |
 
-## How to Use
+## 🛠️ How to Use
 
-- **View Diagrams**: Each pattern directory contains a rendered `.png` diagram embedded directly at the top of its `README.md` for quick review on GitHub.
-- **Edit Source Files**: Open any `.drawio` file in [diagrams.net](https://app.diagrams.net/) or the draw.io desktop client to inspect layers, modify components, or adapt the topology to your own workloads.
+- 👀 **View Diagrams**: Each pattern directory contains a rendered `.png` diagram embedded directly at the top of its `README.md` for quick review on GitHub.
+- ✏️ **Edit Source Files**: Open any `.drawio` file in [diagrams.net](https://app.diagrams.net/) or the draw.io desktop client to inspect layers, modify components, or adapt the topology to your own workloads.
 
 ---
 
-Maintained by [Suveer Upasani](https://suveer.dev) ([GitHub](https://github.com/Suveer-Upasani/aws-architecture-patterns)).
+<div align="center">
+
+### 🤝 Let's Connect
+
+Maintained by [Suveer Upasani](https://suveer.dev)
+
+[GitHub](https://github.com/Suveer-Upasani/aws-architecture-patterns) · [LinkedIn](https://www.linkedin.com/in/suveer-k-upasani/) · [X](https://x.com/SuveerUpasani)
+
+⭐ **Found a pattern useful? Star the repo!** ⭐
+
+</div>
