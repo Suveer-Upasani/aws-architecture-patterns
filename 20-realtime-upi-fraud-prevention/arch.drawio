@@ -1,0 +1,148 @@
+<mxfile host="Electron" agent="Gemini">
+  <diagram id="upi-fraud-detection" name="Real-Time UPI Fraud Detection">
+    <mxGraphModel dx="1279" dy="1088" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1240" pageHeight="660" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="bg" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="660" width="1240" as="geometry" />
+        </mxCell>
+        <mxCell id="title" parent="1" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=20;fontStyle=1;fontColor=#0F172A;" value="Real-Time Fraud Detection on UPI &amp; Payment Webhooks" vertex="1">
+          <mxGeometry height="30" width="760" x="44" y="22" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" parent="1" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=12;fontColor=#64748B;" value="Fast async ACK at ingress  ·  Sub-second velocity checks with Flink + Redis  ·  Immediate risk routing &amp; ops alerts" vertex="1">
+          <mxGeometry height="20" width="820" x="44" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="z_ext" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=6;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=1.5;verticalAlign=top;align=left;spacingLeft=14;spacingTop=10;fontSize=10.5;fontStyle=1;fontColor=#475569;" value="1 · EXTERNAL" vertex="1">
+          <mxGeometry height="440" width="166" x="44" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="pg_card" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#E2E8F0;strokeWidth=1.5;" value="" vertex="1">
+          <mxGeometry height="106" width="134" x="60" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="pg_icon" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#2563EB;strokeColor=#2563EB;fontSize=13;fontStyle=1;fontColor=#FFFFFF;" value="UPI" vertex="1">
+          <mxGeometry height="38" width="48" x="103" y="244" as="geometry" />
+        </mxCell>
+        <mxCell id="pg_text" parent="1" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=10.5;fontColor=#0F172A;" value="&lt;b&gt;Payment Gateway&lt;/b&gt;&lt;br/&gt;&lt;font color=&quot;#64748B&quot;&gt;Razorpay / NPCI&lt;br/&gt;HMAC signed JSON&lt;/font&gt;" vertex="1">
+          <mxGeometry height="42" width="126" x="64" y="286" as="geometry" />
+        </mxCell>
+        <mxCell id="z_aws" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;fillColor=#F0FDF4;strokeColor=#86EFAC;strokeWidth=1.5;verticalAlign=top;align=left;spacingLeft=16;spacingTop=10;fontSize=10.5;fontStyle=1;fontColor=#166534;" value="2 · AWS INGESTION, STREAMING &amp; SCORING" vertex="1">
+          <mxGeometry height="440" width="760" x="236" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="apigw_card" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#E2E8F0;strokeWidth=1.5;" value="" vertex="1">
+          <mxGeometry height="106" width="126" x="260" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="apigw_icon" parent="1" style="outlineConnect=0;dashed=0;html=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.api_gateway;fillColor=#E7157B;strokeColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="303" y="242" as="geometry" />
+        </mxCell>
+        <mxCell id="apigw_text" parent="1" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=10.5;fontColor=#0F172A;" value="&lt;b&gt;API Gateway&lt;/b&gt;&lt;br/&gt;&lt;font color=&quot;#64748B&quot;&gt;HTTPS webhook&lt;br/&gt;rate limiting&lt;/font&gt;" vertex="1">
+          <mxGeometry height="42" width="118" x="264" y="286" as="geometry" />
+        </mxCell>
+        <mxCell id="lmb_card" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#E2E8F0;strokeWidth=1.5;" value="" vertex="1">
+          <mxGeometry height="106" width="132" x="412" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="lmb_icon" parent="1" style="outlineConnect=0;dashed=0;html=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;fillColor=#ED7100;strokeColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="458" y="242" as="geometry" />
+        </mxCell>
+        <mxCell id="lmb_text" parent="1" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=10.5;fontColor=#0F172A;" value="&lt;b&gt;Lambda (ACK)&lt;/b&gt;&lt;br/&gt;&lt;font color=&quot;#64748B&quot;&gt;Verify HMAC &amp;amp;&lt;br/&gt;return 200 in ms&lt;/font&gt;" vertex="1">
+          <mxGeometry height="42" width="124" x="416" y="286" as="geometry" />
+        </mxCell>
+        <mxCell id="kin_card" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#E2E8F0;strokeWidth=1.5;" value="" vertex="1">
+          <mxGeometry height="106" width="136" x="570" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="kin_icon" parent="1" style="outlineConnect=0;dashed=0;html=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.kinesis_data_streams;fillColor=#8C4FFF;strokeColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="618" y="242" as="geometry" />
+        </mxCell>
+        <mxCell id="kin_text" parent="1" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=10.5;fontColor=#0F172A;" value="&lt;b&gt;Kinesis / Kafka&lt;/b&gt;&lt;br/&gt;&lt;font color=&quot;#64748B&quot;&gt;Buffers peak UPI&lt;br/&gt;traffic spikes&lt;/font&gt;" vertex="1">
+          <mxGeometry height="42" width="128" x="574" y="286" as="geometry" />
+        </mxCell>
+        <mxCell id="flk_card" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#E2E8F0;strokeWidth=1.5;" value="" vertex="1">
+          <mxGeometry height="106" width="146" x="734" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="flk_icon" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#E6526F;strokeColor=#E6526F;fontSize=11;fontStyle=1;fontColor=#FFFFFF;" value="FLINK" vertex="1">
+          <mxGeometry height="36" width="52" x="781" y="244" as="geometry" />
+        </mxCell>
+        <mxCell id="flk_text" parent="1" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=10.5;fontColor=#0F172A;" value="&lt;b&gt;Apache Flink&lt;/b&gt;&lt;br/&gt;&lt;font color=&quot;#64748B&quot;&gt;60s sliding windows&lt;br/&gt;rules + ML score&lt;/font&gt;" vertex="1">
+          <mxGeometry height="42" width="138" x="738" y="286" as="geometry" />
+        </mxCell>
+        <mxCell id="rds_card" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#E2E8F0;strokeWidth=1.5;" value="" vertex="1">
+          <mxGeometry height="72" width="146" x="734" y="128" as="geometry" />
+        </mxCell>
+        <mxCell id="rds_text" parent="1" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=10.5;fontColor=#0F172A;" value="&lt;b&gt;Redis (ElastiCache)&lt;/b&gt;&lt;br/&gt;&lt;font color=&quot;#64748B&quot;&gt;Sub-ms velocity counts&lt;br/&gt;&amp;amp; blocklists&lt;/font&gt;" vertex="1">
+          <mxGeometry height="52" width="138" x="738" y="138" as="geometry" />
+        </mxCell>
+        <mxCell id="ddb_card" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#E2E8F0;strokeWidth=1.5;" value="" vertex="1">
+          <mxGeometry height="78" width="180" x="412" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="ddb_icon" parent="1" style="outlineConnect=0;dashed=0;html=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.dynamodb;fillColor=#3B48CC;strokeColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="36" width="36" x="424" y="401" as="geometry" />
+        </mxCell>
+        <mxCell id="ddb_text" parent="1" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=10.2;fontColor=#0F172A;" value="&lt;b&gt;DynamoDB&lt;/b&gt;&lt;br/&gt;&lt;font color=&quot;#64748B&quot;&gt;Idempotency keys &amp;amp;&lt;br/&gt;device fingerprints&lt;/font&gt;" vertex="1">
+          <mxGeometry height="50" width="118" x="468" y="394" as="geometry" />
+        </mxCell>
+        <mxCell id="s3_card" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#E2E8F0;strokeWidth=1.5;" value="" vertex="1">
+          <mxGeometry height="78" width="164" x="628" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="s3_icon" parent="1" style="outlineConnect=0;dashed=0;html=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.s3;fillColor=#3F8624;strokeColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="36" width="36" x="640" y="401" as="geometry" />
+        </mxCell>
+        <mxCell id="s3_text" parent="1" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=10.2;fontColor=#0F172A;" value="&lt;b&gt;Amazon S3&lt;/b&gt;&lt;br/&gt;&lt;font color=&quot;#64748B&quot;&gt;Audit trail (Parquet)&lt;br/&gt;&amp;amp; ML retraining&lt;/font&gt;" vertex="1">
+          <mxGeometry height="50" width="102" x="684" y="394" as="geometry" />
+        </mxCell>
+        <mxCell id="sqs_card" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#E2E8F0;strokeWidth=1.5;" value="" vertex="1">
+          <mxGeometry height="106" width="76" x="900" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="sqs_icon" parent="1" style="outlineConnect=0;dashed=0;html=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.sqs;fillColor=#E7157B;strokeColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="918" y="244" as="geometry" />
+        </mxCell>
+        <mxCell id="sqs_text" parent="1" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=10;fontColor=#0F172A;" value="&lt;b&gt;SQS / SNS&lt;/b&gt;&lt;br/&gt;&lt;font color=&quot;#64748B&quot;&gt;Risk route&lt;/font&gt;" vertex="1">
+          <mxGeometry height="32" width="72" x="902" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="obs_card" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1.2;fontSize=10.5;fontColor=#334155;" value="&lt;b&gt;Observability:&lt;/b&gt; OpenTelemetry  ·  Prometheus + Grafana  ·  CloudWatch Alarms (webhook latency, Flink lag, block rate)" vertex="1">
+          <mxGeometry height="42" width="716" x="260" y="476" as="geometry" />
+        </mxCell>
+        <mxCell id="z_ops" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=6;fillColor=#FFF7ED;strokeColor=#FDBA74;strokeWidth=1.5;verticalAlign=top;align=left;spacingLeft=14;spacingTop=10;fontSize=10.5;fontStyle=1;fontColor=#9A3412;" value="3 · ACTIONS &amp; OPS" vertex="1">
+          <mxGeometry height="440" width="174" x="1022" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="act_freeze" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#FECACA;strokeWidth=1.5;fontSize=10.5;fontColor=#991B1B;" value="&lt;b&gt;Account Freeze&lt;/b&gt;&lt;br/&gt;&lt;font color=&quot;#64748B&quot;&gt;High risk score&lt;br/&gt;manual review queue&lt;/font&gt;" vertex="1">
+          <mxGeometry height="82" width="142" x="1038" y="176" as="geometry" />
+        </mxCell>
+        <mxCell id="act_slack" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#E2E8F0;strokeWidth=1.5;fontSize=10.5;fontColor=#0F172A;" value="&lt;b&gt;Slack / PagerDuty&lt;/b&gt;&lt;br/&gt;&lt;font color=&quot;#64748B&quot;&gt;Real-time alerts&lt;br/&gt;for Risk Ops team&lt;/font&gt;" vertex="1">
+          <mxGeometry height="82" width="142" x="1038" y="294" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="pg_card" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#2563EB;strokeWidth=2;endArrow=block;endFill=1;" target="apigw_card" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="apigw_card" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#2563EB;strokeWidth=2;endArrow=block;endFill=1;" target="lmb_card" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="lmb_card" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#16A34A;strokeWidth=2;endArrow=block;endFill=1;" target="kin_card" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="kin_card" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#16A34A;strokeWidth=2;endArrow=block;endFill=1;" target="flk_card" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="flk_card" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748B;strokeWidth=1.5;startArrow=block;endArrow=block;startFill=1;endFill=1;" target="rds_card" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="lmb_card" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748B;strokeWidth=1.5;endArrow=block;endFill=1;" target="ddb_card" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="flk_card" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748B;strokeWidth=1.5;endArrow=block;endFill=1;" target="s3_card" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="flk_card" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#EA580C;strokeWidth=2;endArrow=block;endFill=1;" target="sqs_card" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="sqs_card" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#DC2626;strokeWidth=2;endArrow=block;endFill=1;" target="act_freeze" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="sqs_card" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#EA580C;strokeWidth=2;endArrow=block;endFill=1;" target="act_slack" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="footer" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#F8FAFC;strokeColor=#E2E8F0;strokeWidth=1.2;fontSize=11;fontColor=#334155;" value="Trade-off: Checkout stays fast (async 200 OK) while fraud scoring runs in sub-second sliding windows with full auditability." vertex="1">
+          <mxGeometry height="44" width="1152" x="44" y="560" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
